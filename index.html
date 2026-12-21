@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <div class="stage">
   <div class="side">
     <span class="lbl">Student concept · not an official Cook Door app</span>
-    <h1>Knock knock… the truck is coming to you</h1>
+    <h1>Knock knock. Who's there? The joy of taste, on its way to you</h1>
     <p>This is how the relaunched Cook Door app could work. Scanning the QR code on a flyer opens the live truck map for your district.</p>
     <ol>
       <li>Tap <b>Track my truck</b> and turn the sound up.</li>
@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <div class="concept"><b>Student concept simulation.</b> Not an official Cook Door app. Sample data.</div>
 <div class="top">
   <img src="logo.png" alt="Cook Door logo">
-  <div><div class="t1">Knock knock… a joy of taste</div><div class="t2" id="loc">Sheraton, Cairo · Truck 07</div></div>
+  <div><div class="t1">Who's there? The joy of taste.</div><div class="t2" id="loc">Sheraton, Cairo · Truck 07</div></div>
   <div class="clock" id="clock">1:32 pm</div>
 </div>
 
@@ -114,7 +114,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
   <div class="mapwrap"><svg id="map" role="img" aria-label="Street map of Sheraton, Cairo, with the truck route to the AASTMT campus"></svg></div>
   <div class="vol" id="vol">🔊 jingle <i><u id="volbar"></u></i></div>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
-  <div class="arrive" id="arrive"><h3>KNOCK KNOCK!</h3><p>Truck 07 is at the AASTMT Sheraton gate on Al Moshir Ahmed Ismail St. Come down!</p></div>
+  <div class="arrive" id="arrive"><h3>KNOCK KNOCK! WHO'S THERE?</h3><p>The joy of taste, at the AASTMT Sheraton gate on Al Moshir Ahmed Ismail St. Come down!</p></div>
   <div class="sheet">
     <div class="eta"><div class="min"><span id="etamin">8</span><small>min</small></div>
       <div class="txt"><b id="etatitle">Truck 07 is on its way to you</b><span id="etasub">Now on Abd Al Hamid Badawi St · 2.5 km away</span></div></div>
@@ -302,7 +302,7 @@ function frame(tt, still) {
   $('progbar').style.width = (tt * 100) + '%';
   const st = streets.filter(s => s[0] <= tt).pop()[1];
   $('etasub').textContent = tt >= 1 ? 'At the AASTMT gate, Al Moshir Ahmed Ismail St' : `Now on ${st} · ${(left / 1000).toFixed(1)} km away`;
-  $('etatitle').textContent = tt >= 1 ? 'Truck 07 has arrived. Knock knock!' : 'Truck 07 is on its way to you';
+  $('etatitle').textContent = tt >= 1 ? 'Knock knock! The joy of taste is at the gate.' : 'Truck 07 is on its way to you';
   const base = 13 * 60 + 37, now = base + Math.round(SIM_MIN * tt);
   $('clock').textContent = `${((Math.floor(now / 60) + 11) % 12) + 1}:${String(now % 60).padStart(2, '0')} pm`;
   const vol = Math.min(1, 0.08 + Math.pow(tt, 1.6) * 0.92);
