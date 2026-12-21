@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cook Door truck tracker concept</title>
+<meta name="claude:search" content="A student concept simulation of a food-truck tracking app, opened from a QR code on printed campaign flyers. A red truck drives along real streets of a Cairo district toward a university campus while its jingle grows louder, with a live arrival countdown, the next stops, a menu to pre-order cult sandwiches and a list of all trucks. Phone-app style in bold red and yellow with a clear student-project label.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#E60331;--dred:#B80026;--yel:#FFCF3F;--ink:#1E1B18;--bg:light-dark(#f4f1ec,#0f0f1c);--side:light-dark(#1E1B18,#f4f1ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);font:15px/1.45 Cairo,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border:0}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:48px;max-width:1080px;margin:0 auto;padding:36px 20px;align-items:center}
+.side{color:var(--side)}
+.side h1{font-size:52px;color:var(--red)}
+.side p{font-size:17px;max-width:30em}
+.side .lbl{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:700;margin-bottom:14px}
+.side ol{padding-left:20px;font-size:16px}
+.phone{width:410px;height:840px;border-radius:52px;background:#111;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.app{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+@media (max-width:820px){
+  .stage{display:block;padding:0}.side{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+  .app{border-radius:0}
+}
+</style>
+<div class="stage">
+  <div class="side">
+    <span class="lbl">Student concept · not an official Cook Door app</span>
+    <h1>Knock knock… the truck is coming to you</h1>
+    <p>This is how the relaunched Cook Door app could work. Scanning the QR code on a flyer opens the live truck map for your district.</p>
+    <ol>
+      <li>Tap <b>Track my truck</b> and turn the sound up.</li>
+      <li>Watch truck 07 drive through Sheraton toward the AASTMT campus. The jingle gets louder as it gets closer.</li>
+      <li>Order a Super Crunchy before it arrives and pick it up at the window.</li>
+    </ol>
+    <p style="font-size:13px;opacity:.75">Advertising Management project, AASTMT College of Management &amp; Technology, Fall 2026–27. Street map data © OpenStreetMap contributors.</p>
+  </div>
+  <div class="phone"><div class="app" id="app">
+
+<style>
+.concept{background:var(--ink);color:#fff;font-size:11px;text-align:center;padding:5px 10px;flex:none}
+.concept b{color:var(--yel)}
+.top{background:var(--red);color:#fff;padding:10px 16px 12px;display:flex;align-items:center;gap:10px;flex:none}
+.top img{width:52px}
+.top .t1{font-weight:900;font-size:16px;line-height:1.1}
+.top .t2{font-size:12px;opacity:.9}
+.top .clock{margin-left:auto;background:rgba(0,0,0,.18);border-radius:14px;padding:3px 10px;font-weight:700;font-size:13px}
+.screens{flex:1;position:relative;overflow:hidden}
+.scr{position:absolute;inset:0;overflow-y:auto;display:none;background:#fff}
+.scr.on{display:block}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #eee;background:#fff;flex:none}
+.tabs button{background:none;font-size:11px;font-weight:700;color:#8a8580;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;position:relative}
+.tabs button.on{color:var(--red)}
+.tabs svg{width:22px;height:22px}
+.badge{position:absolute;top:3px;right:calc(50% - 22px);background:var(--red);color:#fff;border-radius:9px;font-size:10px;min-width:18px;height:18px;line-height:18px;display:none}
+</style>
+<div class="concept"><b>Student concept simulation.</b> Not an official Cook Door app. Sample data.</div>
+<div class="top">
+  <img src="logo.png" alt="Cook Door logo">
+  <div><div class="t1">Knock knock… a joy of taste</div><div class="t2" id="loc">Sheraton, Cairo · Truck 07</div></div>
+  <div class="clock" id="clock">1:32 pm</div>
+</div>
+
+<div class="screens">
+
+<style>
+#s-map{background:#efe9df}
+.mapwrap{position:absolute;inset:0}
+.mapwrap svg{width:100%;height:100%;display:block}
+.lab{font-size:var(--lab);stroke-width:var(--halo)}.lab.major{font-size:var(--labM)}
+.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{transform:scale(1.35);opacity:.4}}
+.start{position:absolute;inset:0;background:rgba(20,20,40,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.startcard{background:#fff;border-radius:22px;padding:22px;text-align:center;max-width:300px}
+.startcard h2{font-size:30px;color:var(--red)}
+.startcard p{margin:8px 0 16px;font-size:14px}
+.big{background:var(--red);color:#fff;border-radius:30px;padding:10px 22px;font-weight:900;font-size:16px;width:100%}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:12px 14px;z-index:3}
+.eta{display:flex;align-items:center;gap:12px}
+.eta .min{font-family:Anton,sans-serif;font-size:40px;color:var(--red);line-height:1}
+.eta .min small{font-family:Cairo,sans-serif;font-size:13px;color:#555;display:block;text-align:center;font-weight:700}
+.eta .txt{font-size:13px;line-height:1.3}
+.eta .txt b{font-size:15px;display:block}
+.prog{height:6px;border-radius:3px;background:#eee;margin:10px 0 8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+.stops{display:flex;gap:8px;font-size:12px;overflow-x:auto}
+.stop{flex:none;background:#f4f1ec;border-radius:12px;padding:6px 10px}
+.stop b{display:block;color:var(--red)}
+.row{display:flex;gap:8px;margin-top:8px}
+.row button{flex:1;border-radius:22px;font-weight:800;font-size:14px}
+.btnY{background:var(--yel);color:var(--ink)}
+.btnG{background:#f1eee8;color:var(--ink)}
+.arrive{position:absolute;left:14px;right:14px;top:14px;background:var(--yel);border-radius:18px;padding:12px 14px;z-index:4;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .5s}
+.arrive h3{font-size:26px;color:var(--red)}
+.arrive p{margin:2px 0 0;font-size:13px;font-weight:700}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;background:#fff;border-radius:12px;font-weight:900;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.vol{position:absolute;left:12px;top:12px;z-index:2;background:#fff;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px;min-height:36px}
+.vol i{display:inline-block;width:46px;height:6px;border-radius:3px;background:#eee;overflow:hidden}
+.vol i u{display:block;height:100%;width:0;background:var(--red)}
+</style>
+<section class="scr on" id="s-map">
+  <div class="mapwrap"><svg id="map" role="img" aria-label="Street map of Sheraton, Cairo, with the truck route to the AASTMT campus"></svg></div>
+  <div class="vol" id="vol">🔊 jingle <i><u id="volbar"></u></i></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+  <div class="arrive" id="arrive"><h3>KNOCK KNOCK!</h3><p>Truck 07 is at the AASTMT Sheraton gate on Al Moshir Ahmed Ismail St. Come down!</p></div>
+  <div class="sheet">
+    <div class="eta"><div class="min"><span id="etamin">8</span><small>min</small></div>
+      <div class="txt"><b id="etatitle">Truck 07 is on its way to you</b><span id="etasub">Now on Abd Al Hamid Badawi St · 2.5 km away</span></div></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <div class="stops" id="stops"></div>
+    <div class="row"><button class="btnY" id="goMenu">Order ahead</button><button class="btnG" id="replay">Replay</button></div>
+  </div>
+  <div class="start" id="start"><div class="startcard">
+    <h2>Who's there?</h2>
+    <p>Truck 07 is driving through Sheraton right now. Turn your sound up and track it to the AASTMT campus.</p>
+    <button class="big" id="go">🔊 Track my truck</button>
+  </div></div>
+</section>
+
+<style>
+.pad{padding:16px}
+.pad h2{font-size:30px;color:var(--red)}
+.hint{font-size:12px;color:#777;margin:2px 0 12px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0ede8}
+.thumb{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:13px;color:#fff;text-align:center;line-height:1.05;padding:4px}
+.item b{display:block;font-size:16px}
+.item .d{font-size:12px;color:#666}
+.item .p{font-weight:900;color:var(--red);font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;min-height:34px;border-radius:50%;background:#f1eee8;font-weight:900;font-size:18px}
+.qty button.add{background:var(--red);color:#fff}
+.qty span{min-width:14px;text-align:center;font-weight:900}
+.pop{display:inline-block;background:var(--yel);border-radius:8px;font-size:10px;font-weight:900;padding:0 6px;margin-left:4px;vertical-align:middle}
+.cartbar{position:sticky;bottom:0;background:#fff;padding:10px 16px 14px;border-top:1px solid #eee}
+</style>
+<section class="scr" id="s-menu"><div class="pad">
+  <h2>From the truck window</h2>
+  <p class="hint">Sample menu and sample prices for the concept. Pay at the truck window.</p>
+  <div id="menu"></div>
+</div>
+<div class="cartbar"><button class="big" id="toCart">View order · EGP 0</button></div>
+</section>
+
+<style>
+.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:12px 0}
+.slot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.slot button{border-radius:14px;background:#f1eee8;font-weight:800;font-size:13px}
+.slot button.on{background:var(--red);color:#fff}
+.done{text-align:center;padding:30px 20px}
+.done .code{font-family:Anton,sans-serif;font-size:44px;color:var(--red);margin:8px 0}
+.empty{color:#777;padding:30px 0;text-align:center}
+</style>
+<section class="scr" id="s-cart"><div class="pad" id="cart"></div></section>
+
+<style>
+.trk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0ede8}
+.trk .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.trk.me .n{background:var(--yel);color:var(--ink)}
+.trk b{display:block}
+.trk small{color:#666}
+.st{font-size:11px;font-weight:900;border-radius:10px;padding:2px 8px}
+.st.drv{background:#fff1c4;color:#7a5a00}.st.srv{background:#ffd6de;color:var(--dred)}.st.nxt{background:#eee;color:#555}
+</style>
+<section class="scr" id="s-all"><div class="pad">
+  <h2>15 trucks live</h2>
+  <p class="hint">Sample positions for the concept. Launch phase: Greater Cairo.</p>
+  <div id="trucks"></div>
+</div></section>
+
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="on" data-s="s-map"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Live map</button>
+  <button data-s="s-menu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11h18v2H3zm1-5c0-1.7 3.6-3 8-3s8 1.3 8 3v2H4zm0 9h16v1a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Menu</button>
+  <button data-s="s-cart"><span class="badge" id="badge">0</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h-2l-1 2v2h2l3.6 7.6L8.2 18c-.1.3-.2.6-.2 1 0 1.1.9 2 2 2h10v-2H10.4l1.1-2h6.4c.8 0 1.4-.4 1.7-1l3.4-6.3L21.3 8H7.2z"/></svg>Order</button>
+  <button data-s="s-all"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h11v9H3zm12 3h3.5l2.5 3v3h-6zM6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>All trucks</button>
+</nav>
+<audio id="aud" src="jingle.mp3" preload="auto" loop></audio>
+<audio id="knk" src="knock.mp3" preload="auto"></audio>
+  </div></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const svg = $('map');
+const MARKS = []; let S = 4; let M = null, ROUTE = [], CUM = [], LEN = 0, zoom = 1, t = 0, playing = false, last = null, arrived = false;
+const DRIVE_MS = 75000, SIM_MIN = 8;            // 75 s of real time = 8 simulated minutes
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d = pts => 'M' + pts.map(p => p[0] + ' ' + p[1]).join('L');
+
+// ---------- tabs
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  show(b.dataset.s);
+});
+function show(id) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+  if (id === 's-cart') renderCart();
+}
+$('goMenu').addEventListener('click', () => show('s-menu'));
+
+// ---------- map
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; }
+function drawMap() {
+  const [VX, VY] = M.view;
+  const g = el('g', {}); window.mapLayer = g;
+  el('rect', {x: -VX - 400, y: -VY - 400, width: 2 * VX + 800, height: 2 * VY + 800, fill: '#efe9df'}, g);
+  const fills = {res: '#e7e1d6', green: '#c9e4b8', park: '#dcd8d0', mil: '#e9dcd6', bld: '#d9d2c6', campus: '#ffd0da'};
+  for (const k of ['res', 'mil', 'green', 'park', 'bld', 'campus'])
+    for (const p of (M.areas[k] || [])) el('path', {d: d(p) + 'Z', fill: fills[k], stroke: k === 'campus' ? '#E60331' : 'none', 'stroke-width': k === 'campus' ? 3 : 0}, g);
+  const W = {t: 26, p: 22, s: 17, r: 9, v: 5, f: 2};
+  const C = {t: '#ffc94d', p: '#ffd877', s: '#fff', r: '#fff', v: '#f7f4ef', f: '#e3ddd2'};
+  for (const k of ['f', 'v', 'r', 's', 'p', 't']) {
+    for (const p of (M.roads[k] || [])) {
+      if (k !== 'f') el('path', {d: d(p), fill: 'none', stroke: '#cfc6b8', 'stroke-width': W[k] + 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+      el('path', {d: d(p), fill: 'none', stroke: C[k], 'stroke-width': W[k], 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+    }
+  }
+  M.labels.forEach((l, i) => {
+    el('path', {id: 'lp' + i, d: d(l.pts), fill: 'none', stroke: 'none'}, g);
+    const tx = el('text', {class: l.major ? 'lab major' : 'lab', 'font-weight': 700, fill: '#6b6257', 'font-family': 'Cairo,sans-serif', stroke: '#efe9df', 'stroke-width': 0, 'paint-order': 'stroke'}, g);
+    const tp = el('textPath', {href: '#lp' + i, startOffset: '50%', 'text-anchor': 'middle'}, tx); tp.textContent = l.name;
+  });
+  // future route and live route
+  el('path', {d: d(M.future), fill: 'none', stroke: '#FFCF3F', 'stroke-width': 10, 'stroke-dasharray': '18 14', 'stroke-linecap': 'round'}, g);
+  el('path', {d: d(ROUTE), fill: 'none', stroke: '#E60331', 'stroke-opacity': .25, 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+  window.driven = el('path', {d: 'M0 0', fill: 'none', stroke: '#E60331', 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+  // campus marker (you)
+  const [cx, cy] = M.campus;
+  const you = el('g', {}, g); MARKS.push([you, cx, cy]);
+  el('circle', {r: 40, fill: '#2b7bff', 'fill-opacity': .18}, you);
+  el('circle', {r: 15, fill: '#2b7bff', stroke: '#fff', 'stroke-width': 5}, you);
+  const lb = el('g', {transform: 'translate(-125 64)'}, you);
+  el('rect', {x: 0, y: -24, width: 250, height: 40, rx: 12, fill: '#fff', stroke: '#2b7bff', 'stroke-width': 2}, lb);
+  const t1 = el('text', {x: 12, y: 2, 'font-size': 19, 'font-weight': 900, fill: '#1E1B18', 'font-family': 'Cairo,sans-serif'}, lb); t1.textContent = 'You · AASTMT Sheraton';
+  // stop pins
+  pin(M.goal, '#E60331', 'Stop 1:45 pm'); pin(M.next, '#d9a400', 'Next 3:15 pm');
+  // truck
+  window.truck = el('g', {}, g); window.truckIn = el('g', {}, truck);
+  el('circle', {r: 46, fill: '#E60331', 'fill-opacity': .18, class: 'pulse'}, truckIn);
+  el('circle', {r: 28, fill: '#E60331', stroke: '#FFCF3F', 'stroke-width': 6}, truckIn);
+  el('path', {d: 'M-15 -9h17v15h-17zM2 -4h7l6 6v4h-13z', fill: '#fff'}, truckIn);
+  el('circle', {cx: -9, cy: 8, r: 4, fill: '#1E1B18'}, truckIn); el('circle', {cx: 9, cy: 8, r: 4, fill: '#1E1B18'}, truckIn);
+  const tl = el('g', {transform: 'translate(-42 -66)'}, truckIn);
+  el('rect', {width: 84, height: 30, rx: 10, fill: '#1E1B18'}, tl);
+  const t2 = el('text', {x: 42, y: 21, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 900, fill: '#FFCF3F', 'font-family': 'Cairo,sans-serif'}, tl); t2.textContent = 'Truck 07';
+  window.mapLayer = g;
+}
+function pin([x, y], col, txt) {
+  const p = el('g', {}, mapLayer); MARKS.push([p, x, y]);
+  el('path', {d: 'M0 0C-10-16-22-24-22-38a22 22 0 1 1 44 0C22-24 10-16 0 0Z', fill: col, stroke: '#fff', 'stroke-width': 3}, p);
+  el('circle', {cy: -38, r: 8, fill: '#fff'}, p);
+  const r = el('rect', {x: 26, y: -56, width: txt.length * 10 + 16, height: 32, rx: 10, fill: '#fff', stroke: col, 'stroke-width': 2}, p);
+  const tx = el('text', {x: 34, y: -33, 'font-size': 17, 'font-weight': 800, fill: '#1E1B18', 'font-family': 'Cairo,sans-serif'}, p); tx.textContent = txt;
+}
+function at(dist) {
+  let i = 1; while (i < CUM.length && CUM[i] < dist) i++;
+  if (i >= CUM.length) return [ROUTE[ROUTE.length - 1], ROUTE.length - 1];
+  const a = ROUTE[i - 1], b = ROUTE[i], f = (dist - CUM[i - 1]) / ((CUM[i] - CUM[i - 1]) || 1);
+  return [[a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], i];
+}
+function setView(p) {
+  const w = svg.clientWidth || 380, h = svg.clientHeight || 600;
+  const pts = [p, M.campus, M.goal];
+  const x0 = Math.min(...pts.map(q => q[0])) - 240, x1 = Math.max(...pts.map(q => q[0])) + 240;
+  const y0 = Math.min(...pts.map(q => q[1])) - 300, y1 = Math.max(...pts.map(q => q[1])) + 520;  // room for the bottom card
+  S = Math.max((x1 - x0) / w, (y1 - y0) / h, 650 / w) / zoom;
+  const vw = w * S, vh = h * S, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  svg.setAttribute('viewBox', `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`);
+  const k = S * 0.55;
+  for (const [g, x, y] of MARKS) g.setAttribute('transform', `translate(${x} ${y}) scale(${k})`);
+  truckIn.setAttribute('transform', `scale(${k})`);
+  svg.style.setProperty('--lab', (11 * S) + 'px'); svg.style.setProperty('--labM', (12.5 * S) + 'px'); svg.style.setProperty('--halo', (3 * S) + 'px');
+}
+const ro = new ResizeObserver(() => M && frame(t, true)); ro.observe(svg);
+
+// ---------- simulation
+const streets = [[0, 'Abd Al Hamid Badawi St'], [0.22, 'Abad Al Rahman Mosque St'], [0.45, 'Al Shahid Sayed Zakaria Khalil St'], [0.72, 'Al Moshir Ahmed Ismail St']];
+function frame(tt, still) {
+  const dist = tt * LEN, [p, i] = at(dist);
+  truck.setAttribute('transform', `translate(${p[0]} ${p[1]})`);
+  driven.setAttribute('d', d(ROUTE.slice(0, i).concat([p])));
+  setView(p);
+  const left = Math.max(0, LEN - dist), mins = Math.ceil(SIM_MIN * (1 - tt));
+  $('etamin').textContent = tt >= 1 ? '0' : mins;
+  $('progbar').style.width = (tt * 100) + '%';
+  const st = streets.filter(s => s[0] <= tt).pop()[1];
+  $('etasub').textContent = tt >= 1 ? 'At the AASTMT gate, Al Moshir Ahmed Ismail St' : `Now on ${st} · ${(left / 1000).toFixed(1)} km away`;
+  $('etatitle').textContent = tt >= 1 ? 'Truck 07 has arrived. Knock knock!' : 'Truck 07 is on its way to you';
+  const base = 13 * 60 + 37, now = base + Math.round(SIM_MIN * tt);
+  $('clock').textContent = `${((Math.floor(now / 60) + 11) % 12) + 1}:${String(now % 60).padStart(2, '0')} pm`;
+  const vol = Math.min(1, 0.08 + Math.pow(tt, 1.6) * 0.92);
+  $('volbar').style.width = (vol * 100) + '%';
+  if (!still) $('aud').volume = vol;
+}
+function loop(ts) {
+  if (!playing) return;
+  if (last === null) last = ts;
+  t = Math.min(1, t + (ts - last) / DRIVE_MS); last = ts;
+  frame(t);
+  if (t >= 1 && !arrived) arrive();
+  if (t < 1) requestAnimationFrame(loop);
+}
+async function arrive() {
+  arrived = true; playing = false;
+  const a = $('aud'); a.volume = 1;
+  $('arrive').style.display = 'block';
+  try { a.pause(); const k = $('knk'); k.currentTime = 0; await k.play(); setTimeout(() => { a.currentTime = 0; a.play().catch(() => {}); }, 900); } catch (e) {}
+}
+async function start() {
+  $('start').style.display = 'none';
+  const a = $('aud'); a.volume = 0.08;
+  try { await a.play(); } catch (e) {}
+  playing = true; last = null;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t = 1; frame(1); arrive(); return; }
+  requestAnimationFrame(loop);
+}
+$('go').addEventListener('click', start);
+$('replay').addEventListener('click', () => {
+  t = 0; arrived = false; $('arrive').style.display = 'none';
+  const a = $('aud'); a.currentTime = 0; start();
+});
+$('zin').addEventListener('click', () => { zoom = Math.min(3, zoom * 1.5); frame(t, true); });
+$('zout').addEventListener('click', () => { zoom = Math.max(1, zoom / 1.5); frame(t, true); });
+$('stops').innerHTML = [['Now', 'Abd Al Hamid Badawi St'], ['1:45 pm', 'AASTMT Sheraton gate'], ['3:15 pm', 'Al Nasr Road'], ['5:00 pm', 'Heliopolis, Korba'], ['8:00 pm', 'Thursday vote winner']]
+  .map(s => `<div class="stop"><b>${s[0]}</b>${s[1]}</div>`).join('');
+
+// ---------- menu and order
+const MENU = [
+  ['sc', 'Super Crunchy', 'The cult crispy chicken sandwich', 145, '#E60331', 'SUPER CRUNCHY', true],
+  ['fr', 'Friskes', 'The one everyone remembers', 120, '#B80026', 'FRISKES', true],
+  ['cb', 'Student combo', 'Super Crunchy + fries + soft drink', 199, '#1E1B18', 'STUDENT COMBO', false],
+  ['fy', 'Fries', 'Fresh from the truck fryer', 45, '#d9a400', 'FRIES', false],
+  ['dr', 'Soft drink', 'Ice cold', 25, '#7CC06E', 'DRINK', false],
+];
+const cart = {}; let slot = 'On arrival', placed = null;
+function renderMenu() {
+  $('menu').innerHTML = MENU.map(([id, n, ds, p, c, lab, pop]) => `
+    <div class="item"><div class="thumb" style="background:${c}">${lab}</div>
+      <div><b>${n}${pop ? '<span class="pop">MOST POPULAR</span>' : ''}</b><span class="d">${ds}</span><div class="p">EGP ${p}</div></div>
+      <div class="qty">${cart[id] ? `<button data-id="${id}" data-a="-1" aria-label="Remove one ${n}">−</button><span>${cart[id]}</span>` : ''}<button class="add" data-id="${id}" data-a="1" aria-label="Add one ${n}">+</button></div></div>`).join('');
+  const n = Object.values(cart).reduce((a, b) => a + b, 0), tot = total();
+  $('toCart').textContent = `View order · EGP ${tot}`;
+  $('badge').textContent = n; $('badge').style.display = n ? 'block' : 'none';
+}
+const total = () => MENU.reduce((s, m) => s + (cart[m[0]] || 0) * m[3], 0);
+$('menu').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  cart[b.dataset.id] = Math.max(0, (cart[b.dataset.id] || 0) + +b.dataset.a);
+  if (!cart[b.dataset.id]) delete cart[b.dataset.id];
+  placed = null; renderMenu();
+});
+$('toCart').addEventListener('click', () => { show('s-cart'); renderCart(); });
+function renderCart() {
+  const box = $('cart');
+  if (placed) {
+    box.innerHTML = `<div class="done"><h2 style="color:var(--red)">Order placed</h2><div class="code">${placed}</div>
+      <p>Show this code at the truck window. Your order is made fresh when truck 07 knocks at the AASTMT gate (${esc(slot.toLowerCase())}).</p>
+      <p><b>+${Math.round(total() / 10)} Door Points</b> earned. Pay at the window.</p>
+      <p class="hint">Simulation only: no real order was sent.</p><button class="big" id="backMap">Back to the truck</button></div>`;
+    $('backMap').addEventListener('click', () => show('s-map'));
+    return;
+  }
+  const lines = MENU.filter(m => cart[m[0]]);
+  if (!lines.length) { box.innerHTML = `<h2>Your order</h2><p class="empty">Nothing yet. Add a Super Crunchy from the menu.</p><button class="big" id="toMenu">Open the menu</button>`; $('toMenu').addEventListener('click', () => show('s-menu')); return; }
+  box.innerHTML = `<h2>Your order</h2><p class="hint">Pick up at truck 07, AASTMT Sheraton gate. Sample prices.</p>
+    ${lines.map(m => `<div class="line"><span>${cart[m[0]]} × ${m[1]}</span><span>EGP ${cart[m[0]] * m[3]}</span></div>`).join('')}
+    <div class="tot"><span>Total</span><span>EGP ${total()}</span></div>
+    <b>Ready when?</b><div class="slot" id="slot">${['On arrival', '1:50 pm', '2:00 pm'].map(s => `<button class="${s === slot ? 'on' : ''}" data-s="${s}">${s}</button>`).join('')}</div>
+    <button class="big" id="place">Place order · pay at the window</button>`;
+  $('slot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; slot = b.dataset.s; renderCart(); });
+  $('place').addEventListener('click', () => { placed = 'CD-07-' + String(Math.floor(100 + Math.random() * 900)); renderCart(); });
+}
+
+// ---------- all trucks
+const TRUCKS = [
+  ['01', 'Heliopolis · Korba', 'srv', 'Serving'], ['02', 'Nasr City · Abbas El Akkad', 'drv', '6 min to next stop'], ['03', 'Nasr City · Makram Ebeid', 'srv', 'Serving'],
+  ['04', 'New Cairo · 90th Street', 'drv', '12 min to AUC gate'], ['05', 'New Cairo · Fifth Settlement', 'nxt', 'Starts 4:00 pm'], ['06', 'Heliopolis · Merghany', 'drv', '3 min to next stop'],
+  ['07', 'Sheraton · to AASTMT', 'drv', 'Your truck'], ['08', 'Maadi · Road 9', 'srv', 'Serving'], ['09', 'Maadi · Degla', 'drv', '9 min to next stop'],
+  ['10', 'Mokattam · Street 9', 'nxt', 'Starts 5:00 pm'], ['11', 'Dokki · Tahrir St', 'srv', 'Serving'], ['12', 'Mohandessin · Shehab', 'drv', '7 min to next stop'],
+  ['13', 'Sheikh Zayed · Arkan', 'srv', 'Serving'], ['14', '6th of October · Mehwar', 'drv', '15 min to next stop'], ['15', 'Nasr City · Al Azhar campus', 'nxt', 'Starts 6:00 pm'],
+];
+$('trucks').innerHTML = TRUCKS.map(([n, w, s, l]) => `<div class="trk ${n === '07' ? 'me' : ''}"><div class="n">${n}</div><div><b>${w}</b><small>${l}</small></div><span class="st ${s}">${s === 'srv' ? 'SERVING' : s === 'drv' ? 'DRIVING' : 'LATER'}</span></div>`).join('');
+
+// ---------- boot
+fetch('map.json').then(r => r.json()).then(j => {
+  M = j; ROUTE = M.route; CUM = [0];
+  for (let i = 1; i < ROUTE.length; i++) CUM.push(CUM[i - 1] + Math.hypot(ROUTE[i][0] - ROUTE[i - 1][0], ROUTE[i][1] - ROUTE[i - 1][1]));
+  LEN = CUM[CUM.length - 1];
+  drawMap(); frame(0, true);
+}).catch(() => { $('etasub').textContent = 'Map could not load. Please reload the page.'; });
+renderMenu();
+}
+</script>
+</body>
+</html>
